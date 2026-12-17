@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {Payments,validateFilters} from '@/components/rental/management';
+export const Route=createFileRoute('/payments')({validateSearch:validateFilters,head:()=>({meta:[{title:'Rent & Payments | Nyumba'},{name:'description',content:'Manage your Ugandan rental portfolio — rent & payments.'},{property:'og:title',content:'Rent & Payments | Nyumba'},{property:'og:description',content:'Manage your Ugandan rental portfolio — rent & payments.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Payments});

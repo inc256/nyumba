@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {Properties,validateFilters} from '@/components/rental/management';
+export const Route=createFileRoute('/properties')({validateSearch:validateFilters,head:()=>({meta:[{title:'Properties | Nyumba'},{name:'description',content:'Manage your Ugandan rental portfolio — properties.'},{property:'og:title',content:'Properties | Nyumba'},{property:'og:description',content:'Manage your Ugandan rental portfolio — properties.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Properties});

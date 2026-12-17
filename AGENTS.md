@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack file routes and shared rental components with a React context for in-memory mock state; the prototype must not connect external services.
+- Keep rental calculations in a browser-safe data module and test balance and reminder rules independently.

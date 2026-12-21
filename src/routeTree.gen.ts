@@ -11,11 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArrearsRouteImport } from './routes/arrears'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DeveloperRouteImport } from './routes/developer'
 import { Route as PaymentsRouteImport } from './routes/payments'
 import { Route as PropertiesRouteImport } from './routes/properties'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TenantRouteImport } from './routes/tenant'
 import { Route as TenantsRouteImport } from './routes/tenants'
 
 const IndexRoute = IndexRouteImport.update({
@@ -26,6 +29,16 @@ const IndexRoute = IndexRouteImport.update({
 const ArrearsRoute = ArrearsRouteImport.update({
   id: '/arrears',
   path: '/arrears',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeveloperRoute = DeveloperRouteImport.update({
+  id: '/developer',
+  path: '/developer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaymentsRoute = PaymentsRouteImport.update({
@@ -53,6 +66,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TenantRoute = TenantRouteImport.update({
+  id: '/tenant',
+  path: '/tenant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TenantsRoute = TenantsRouteImport.update({
   id: '/tenants',
   path: '/tenants',
@@ -62,32 +80,41 @@ const TenantsRoute = TenantsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/arrears': typeof ArrearsRoute
+  '/auth': typeof AuthRoute
+  '/developer': typeof DeveloperRoute
   '/payments': typeof PaymentsRoute
   '/properties': typeof PropertiesRoute
   '/reports': typeof ReportsRoute
   '/rooms': typeof RoomsRoute
   '/settings': typeof SettingsRoute
+  '/tenant': typeof TenantRoute
   '/tenants': typeof TenantsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/arrears': typeof ArrearsRoute
+  '/auth': typeof AuthRoute
+  '/developer': typeof DeveloperRoute
   '/payments': typeof PaymentsRoute
   '/properties': typeof PropertiesRoute
   '/reports': typeof ReportsRoute
   '/rooms': typeof RoomsRoute
   '/settings': typeof SettingsRoute
+  '/tenant': typeof TenantRoute
   '/tenants': typeof TenantsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/arrears': typeof ArrearsRoute
+  '/auth': typeof AuthRoute
+  '/developer': typeof DeveloperRoute
   '/payments': typeof PaymentsRoute
   '/properties': typeof PropertiesRoute
   '/reports': typeof ReportsRoute
   '/rooms': typeof RoomsRoute
   '/settings': typeof SettingsRoute
+  '/tenant': typeof TenantRoute
   '/tenants': typeof TenantsRoute
 }
 export interface FileRouteTypes {
@@ -95,42 +122,54 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/arrears'
+    | '/auth'
+    | '/developer'
     | '/payments'
     | '/properties'
     | '/reports'
     | '/rooms'
     | '/settings'
+    | '/tenant'
     | '/tenants'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/arrears'
+    | '/auth'
+    | '/developer'
     | '/payments'
     | '/properties'
     | '/reports'
     | '/rooms'
     | '/settings'
+    | '/tenant'
     | '/tenants'
   id:
     | '__root__'
     | '/'
     | '/arrears'
+    | '/auth'
+    | '/developer'
     | '/payments'
     | '/properties'
     | '/reports'
     | '/rooms'
     | '/settings'
+    | '/tenant'
     | '/tenants'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArrearsRoute: typeof ArrearsRoute
+  AuthRoute: typeof AuthRoute
+  DeveloperRoute: typeof DeveloperRoute
   PaymentsRoute: typeof PaymentsRoute
   PropertiesRoute: typeof PropertiesRoute
   ReportsRoute: typeof ReportsRoute
   RoomsRoute: typeof RoomsRoute
   SettingsRoute: typeof SettingsRoute
+  TenantRoute: typeof TenantRoute
   TenantsRoute: typeof TenantsRoute
 }
 
@@ -148,6 +187,20 @@ declare module '@tanstack/react-router' {
       path: '/arrears'
       fullPath: '/arrears'
       preLoaderRoute: typeof ArrearsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/developer': {
+      id: '/developer'
+      path: '/developer'
+      fullPath: '/developer'
+      preLoaderRoute: typeof DeveloperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/payments': {
@@ -185,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tenant': {
+      id: '/tenant'
+      path: '/tenant'
+      fullPath: '/tenant'
+      preLoaderRoute: typeof TenantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tenants': {
       id: '/tenants'
       path: '/tenants'
@@ -198,11 +258,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArrearsRoute: ArrearsRoute,
+  AuthRoute: AuthRoute,
+  DeveloperRoute: DeveloperRoute,
   PaymentsRoute: PaymentsRoute,
   PropertiesRoute: PropertiesRoute,
   ReportsRoute: ReportsRoute,
   RoomsRoute: RoomsRoute,
   SettingsRoute: SettingsRoute,
+  TenantRoute: TenantRoute,
   TenantsRoute: TenantsRoute,
 }
 export const routeTree = rootRouteImport

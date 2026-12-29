@@ -57,7 +57,7 @@ export function PaymentDialog({ onClose, tenantId }: { onClose: () => void; tena
       amount,
       date: String(form.get("date")),
       method: String(form.get("method")),
-      reference: String(form.get("reference")),
+      reference: String(form.get("reference") ?? ""),
       status: String(form.get("status")),
     });
     setSaving(false);
@@ -124,8 +124,8 @@ export function PaymentDialog({ onClose, tenantId }: { onClose: () => void; tena
           </select>
         </label>
         <label className="full">
-          Payment reference
-          <input name="reference" required placeholder="e.g. MTN-123456" />
+          Payment reference (optional)
+          <input name="reference" placeholder="e.g. MTN-123456" />
         </label>
         <div className="dialog-footer full">
           <Button secondary onClick={onClose}>
@@ -202,7 +202,8 @@ export function TenantDetail({ id, onClose }: { id: number; onClose: () => void 
             <div>
               {payment.date}
               <small>
-                {payment.method} · {payment.reference}
+                {payment.method}
+                {payment.reference ? ` · ${payment.reference}` : ""}
               </small>
             </div>
             <strong>{money(payment.amount)}</strong>

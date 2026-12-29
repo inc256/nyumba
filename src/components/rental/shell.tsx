@@ -112,6 +112,20 @@ export function RentalShell({ children }: { children: React.ReactNode }) {
               ))}
             </div>
           ))}
+          {profile?.role === "developer" && (
+            <div className="nav-section">
+              {!collapsed && <div className="nav-caption">DEVELOPER</div>}
+              <Link
+                to="/developer"
+                title="Role approvals"
+                onClick={() => setMobile(false)}
+                className={`nav-link ${pathname === "/developer" ? "active" : ""}`}
+              >
+                <Users size={19} />
+                {!collapsed && <span>Role approvals</span>}
+              </Link>
+            </div>
+          )}
         </nav>
         <div className="sidebar-bottom">
           <button
@@ -128,7 +142,9 @@ export function RentalShell({ children }: { children: React.ReactNode }) {
               <>
                 <div>
                   <strong>{name}</strong>
-                  <small>Landlord</small>
+                  <small>
+                    {profile?.role === "developer" ? "Developer · Landlord" : "Landlord"}
+                  </small>
                 </div>
                 <span className="online-dot" />
               </>
@@ -250,6 +266,11 @@ export function RentalShell({ children }: { children: React.ReactNode }) {
                   <Link to="/settings" onClick={() => setProfileOpen(false)}>
                     Profile &amp; settings <ArrowUpRight size={14} />
                   </Link>
+                  {profile?.role !== "developer" && (
+                    <Link to="/role-request" onClick={() => setProfileOpen(false)}>
+                      Request developer access <ArrowUpRight size={14} />
+                    </Link>
+                  )}
                   <button className="auth-link-button" onClick={() => void handleSignOut()}>
                     Sign out
                   </button>

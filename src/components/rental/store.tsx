@@ -57,6 +57,7 @@ function useRentalState() {
     let active = true;
     const shouldLoad =
       profile?.role === "tenant" ||
+      profile?.role === "developer" ||
       (profile?.role === "landlord" && profile.landlord_status === "approved");
 
     if (!shouldLoad) {

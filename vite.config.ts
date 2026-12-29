@@ -20,10 +20,11 @@ export default defineConfig({
       server: { entry: "server" },
     }),
     nitro({
-      preset: "cloudflare-module",
-      cloudflare: {
-        nodeCompat: true,
-        deployConfig: true,
+      preset: "vercel",
+      vercel: {
+        functions: {
+          runtime: "nodejs22.x",
+        },
       },
     }),
     viteReact(),

@@ -1,5 +1,12 @@
 import { getSupabase } from "@/lib/supabase";
-import type { Payment, Property, Room, RoomCategory, Tenant } from "./data";
+import {
+  rentDueDate,
+  type Payment,
+  type Property,
+  type Room,
+  type RoomCategory,
+  type Tenant,
+} from "./data";
 
 type PropertyRecord = { id: number; name: string; location: string };
 type BuildingRecord = { id: number; property_id: number; name: string };
@@ -22,7 +29,6 @@ type TenantRecord = {
   room_id: number;
   monthly_rent: number;
   start_date: string;
-  due_date: string;
 };
 type ChargeRecord = { tenant_id: number; amount: number };
 type PaymentRecord = {
@@ -31,7 +37,7 @@ type PaymentRecord = {
   amount: number;
   payment_date: string;
   method: string;
-  reference: string;
+  reference: string | null;
   status: string;
 };
 type CategoryRecord = { name: string; default_rent: number };
@@ -66,7 +72,7 @@ export async function fetchRentalData() {
       .order("id"),
     supabase
       .from("tenants")
-      .select("id,name,email,phone,identification,room_id,monthly_rent,start_date,due_date")
+      .select("id,name,email,phone,identification,room_id,monthly_rent,start_date")
       .eq("status", "active")
       .order("id"),
     supabase.from("charges").select("tenant_id,amount"),
@@ -118,7 +124,7 @@ export async function fetchRentalData() {
     roomId: tenant.room_id,
     rent: tenant.monthly_rent,
     start: tenant.start_date,
-    due: tenant.due_date,
+    due: rentDueDate(tenant.start_date),
     charges: chargeTotals.get(tenant.id) ?? 0,
   }));
   const payments = (paymentResult.data as PaymentRecord[]).map((payment): Payment => ({
@@ -127,7 +133,7 @@ export async function fetchRentalData() {
     amount: payment.amount,
     date: payment.payment_date,
     method: payment.method,
-    reference: payment.reference,
+    reference: payment.reference ?? "",
     status: payment.status,
   }));
   const categories = (categoryResult.data as CategoryRecord[]).map((category): RoomCategory => ({
@@ -234,7 +240,7 @@ export async function saveTenants(next: Tenant[], previous: Tenant[]) {
       identification: tenant.identification,
       monthly_rent: tenant.rent,
       start_date: tenant.start,
-      due_date: tenant.due,
+      due_date: rentDueDate(tenant.start),
     };
 
     if (old) {
@@ -285,7 +291,7 @@ export async function savePayments(next: Payment[], previous: Payment[]) {
       amount: payment.amount,
       payment_date: payment.date,
       method: payment.method,
-      reference: payment.reference,
+      reference: payment.reference.trim() || null,
       status: payment.status,
     };
     const result = old

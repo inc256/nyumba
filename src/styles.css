@@ -66,5 +66,6 @@
 .tenant-link-card{margin-top:24px}
 .approval-list{display:grid;gap:14px;margin-top:24px}
 .approval-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px}
-.approval-card h2,.approval-card p{margin:4px 0}
+.approval-card h2,.approval-card h3,.approval-card p{margin:4px 0}
+.approval-section+.approval-section{margin-top:32px}
 @media(max-width:700px){.auth-card,.access-card{padding:26px}.tenant-page{padding:0 16px 32px}.tenant-header{align-items:flex-start}.tenant-header>div{align-items:flex-end;flex-direction:column;gap:4px}.tenant-summary{grid-template-columns:1fr}.tenant-property,.approval-card{align-items:stretch;flex-direction:column}.tenant-content{margin:32px auto}}

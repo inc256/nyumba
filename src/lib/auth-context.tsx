@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -40,12 +41,42 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function errorMessage(error: unknown, fallback: string) {
+  if (error instanceof Error) return error.message;
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "message" in error &&
+    typeof error.message === "string"
+  ) {
+    return error.message;
+  }
+  return fallback;
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const supabase = getSupabase();
+  const sessionRefresh = useRef<Promise<void> | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(getSupabaseSetupError());
+
+  const refreshExpiredSession = useCallback(async () => {
+    if (!supabase) return;
+    if (!sessionRefresh.current) {
+      sessionRefresh.current = supabase.auth
+        .refreshSession()
+        .then(({ error: refreshError }) => {
+          if (refreshError)
+            throw new Error(`Could not refresh your session: ${refreshError.message}`);
+        })
+        .finally(() => {
+          sessionRefresh.current = null;
+        });
+    }
+    await sessionRefresh.current;
+  }, [supabase]);
 
   const loadProfile = useCallback(
     async (user: User | null) => {
@@ -54,16 +85,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      const { data, error: profileError } = await supabase
+      let result = await supabase
         .from("profiles")
         .select("id,email,full_name,role,landlord_status")
         .eq("id", user.id)
         .maybeSingle();
 
-      if (profileError) throw profileError;
-      setProfile(data as Profile | null);
+      if (result.error?.message === "JWT expired") {
+        await refreshExpiredSession();
+        result = await supabase
+          .from("profiles")
+          .select("id,email,full_name,role,landlord_status")
+          .eq("id", user.id)
+          .maybeSingle();
+      }
+
+      if (result.error) throw result.error;
+      setProfile(result.data as Profile | null);
     },
-    [supabase],
+    [refreshExpiredSession, supabase],
   );
 
   useEffect(() => {
@@ -84,10 +124,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         await loadProfile(data.session?.user ?? null);
       } catch (profileError) {
-        if (active)
-          setError(
-            profileError instanceof Error ? profileError.message : "Could not load your account.",
-          );
+        if (active) setError(errorMessage(profileError, "Could not load your account."));
       } finally {
         if (active) setLoading(false);
       }
@@ -102,12 +139,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       queueMicrotask(() => {
         void loadProfile(nextSession?.user ?? null)
           .catch((profileError: unknown) => {
-            if (active)
-              setError(
-                profileError instanceof Error
-                  ? profileError.message
-                  : "Could not load your account.",
-              );
+            if (active) setError(errorMessage(profileError, "Could not load your account."));
           })
           .finally(() => {
             if (active) setLoading(false);
@@ -126,8 +158,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await loadProfile(session?.user ?? null);
       setError(null);
     } catch (profileError) {
-      const message =
-        profileError instanceof Error ? profileError.message : "Could not load your account.";
+      const message = errorMessage(profileError, "Could not load your account.");
       setError(message);
       throw new Error(message);
     }

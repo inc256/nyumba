@@ -16,6 +16,7 @@ import { Route as DeveloperRouteImport } from './routes/developer'
 import { Route as PaymentsRouteImport } from './routes/payments'
 import { Route as PropertiesRouteImport } from './routes/properties'
 import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as RoleRequestRouteImport } from './routes/role-request'
 import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TenantRouteImport } from './routes/tenant'
@@ -56,6 +57,11 @@ const ReportsRoute = ReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoleRequestRoute = RoleRequestRouteImport.update({
+  id: '/role-request',
+  path: '/role-request',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoomsRoute = RoomsRouteImport.update({
   id: '/rooms',
   path: '/rooms',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/payments': typeof PaymentsRoute
   '/properties': typeof PropertiesRoute
   '/reports': typeof ReportsRoute
+  '/role-request': typeof RoleRequestRoute
   '/rooms': typeof RoomsRoute
   '/settings': typeof SettingsRoute
   '/tenant': typeof TenantRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/payments': typeof PaymentsRoute
   '/properties': typeof PropertiesRoute
   '/reports': typeof ReportsRoute
+  '/role-request': typeof RoleRequestRoute
   '/rooms': typeof RoomsRoute
   '/settings': typeof SettingsRoute
   '/tenant': typeof TenantRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/payments': typeof PaymentsRoute
   '/properties': typeof PropertiesRoute
   '/reports': typeof ReportsRoute
+  '/role-request': typeof RoleRequestRoute
   '/rooms': typeof RoomsRoute
   '/settings': typeof SettingsRoute
   '/tenant': typeof TenantRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/payments'
     | '/properties'
     | '/reports'
+    | '/role-request'
     | '/rooms'
     | '/settings'
     | '/tenant'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/payments'
     | '/properties'
     | '/reports'
+    | '/role-request'
     | '/rooms'
     | '/settings'
     | '/tenant'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/payments'
     | '/properties'
     | '/reports'
+    | '/role-request'
     | '/rooms'
     | '/settings'
     | '/tenant'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   PaymentsRoute: typeof PaymentsRoute
   PropertiesRoute: typeof PropertiesRoute
   ReportsRoute: typeof ReportsRoute
+  RoleRequestRoute: typeof RoleRequestRoute
   RoomsRoute: typeof RoomsRoute
   SettingsRoute: typeof SettingsRoute
   TenantRoute: typeof TenantRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/role-request': {
+      id: '/role-request'
+      path: '/role-request'
+      fullPath: '/role-request'
+      preLoaderRoute: typeof RoleRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rooms': {
       id: '/rooms'
       path: '/rooms'
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentsRoute: PaymentsRoute,
   PropertiesRoute: PropertiesRoute,
   ReportsRoute: ReportsRoute,
+  RoleRequestRoute: RoleRequestRoute,
   RoomsRoute: RoomsRoute,
   SettingsRoute: SettingsRoute,
   TenantRoute: TenantRoute,

@@ -8,6 +8,7 @@ import {
 import {
   balanceFor,
   daysFrom,
+  rentDueDate,
   paidFor,
   reminderKind,
   type Payment,
@@ -19,13 +20,14 @@ describe("role access", () => {
     expect(canEnterArea({ role: "tenant", landlord_status: null }, "tenant")).toBe(true);
     expect(canEnterArea({ role: "tenant", landlord_status: null }, "landlord")).toBe(false);
     expect(canEnterArea({ role: "developer", landlord_status: null }, "developer")).toBe(true);
+    expect(canEnterArea({ role: "developer", landlord_status: null }, "landlord")).toBe(true);
   });
 
   it("keeps landlord features closed until a developer approves the account", () => {
     expect(canManageLandlordData("landlord", "pending")).toBe(false);
     expect(canManageLandlordData("landlord", "rejected")).toBe(false);
     expect(canManageLandlordData("landlord", "approved")).toBe(true);
-    expect(canManageLandlordData("developer", null)).toBe(false);
+    expect(canManageLandlordData("developer", null)).toBe(true);
   });
 
   it("limits tenant records to the account linked to that tenancy", () => {
@@ -34,6 +36,8 @@ describe("role access", () => {
     expect(canReadTenantData("tenant", "user-1", null)).toBe(false);
     expect(canReadTenantData("landlord", "user-1", "user-1")).toBe(false);
     expect(canReadLandlordData("landlord", "owner-1", "owner-1", "approved")).toBe(true);
+    expect(canReadLandlordData("developer", "owner-1", "owner-1", null)).toBe(true);
+    expect(canReadLandlordData("developer", "owner-2", "owner-1", null)).toBe(false);
     expect(canReadLandlordData("landlord", "owner-2", "owner-1", "approved")).toBe(false);
     expect(canReadLandlordData("landlord", "owner-1", "owner-1", "pending")).toBe(false);
   });
@@ -123,5 +127,13 @@ describe("rental balance calculations", () => {
         "2026-12-21",
       ),
     ).toBe("settled");
+  });
+
+  it("calculates the current monthly rent due date from the tenancy start day", () => {
+    expect(rentDueDate("2026-12-21", "2026-12-21")).toBe("2026-12-21");
+    expect(rentDueDate("2026-12-21", "2026-12-22")).toBe("2026-12-21");
+    expect(rentDueDate("2026-12-21", "2027-01-01")).toBe("2027-01-21");
+    expect(rentDueDate("2026-01-31", "2026-02-01")).toBe("2026-02-28");
+    expect(rentDueDate("2026-01-31", "2026-03-01")).toBe("2026-03-31");
   });
 });

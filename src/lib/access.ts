@@ -6,12 +6,13 @@ export function canEnterArea(
   profile: Pick<Profile, "role" | "landlord_status"> | null,
   area: ProtectedArea,
 ) {
-  if (!profile || profile.role !== area) return false;
-  return area !== "landlord" || profile.landlord_status === "approved";
+  if (!profile) return false;
+  if (area === "landlord") return canManageLandlordData(profile.role, profile.landlord_status);
+  return profile.role === area;
 }
 
 export function canManageLandlordData(role: AppRole | null, landlordStatus: LandlordStatus) {
-  return role === "landlord" && landlordStatus === "approved";
+  return role === "developer" || (role === "landlord" && landlordStatus === "approved");
 }
 
 export function canReadTenantData(
@@ -31,6 +32,8 @@ export function canReadLandlordData(
   landlordStatus: LandlordStatus,
 ) {
   return (
-    requesterRole === "landlord" && landlordStatus === "approved" && requesterId === landlordId
+    (requesterRole === "developer" ||
+      (requesterRole === "landlord" && landlordStatus === "approved")) &&
+    requesterId === landlordId
   );
 }

@@ -8,7 +8,7 @@ import { RentalShell } from "@/components/rental/shell";
 import { AuthPage } from "./auth-page";
 
 function AccessMessage({ title, children }: { title: string; children: React.ReactNode }) {
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
 
   async function handleSignOut() {
     try {
@@ -29,6 +29,11 @@ function AccessMessage({ title, children }: { title: string; children: React.Rea
         <Link className="btn btn-secondary" to="/auth">
           Account options
         </Link>
+        {user && profile && profile.role !== "developer" && (
+          <Link className="auth-link-button" to="/role-request">
+            Request developer access
+          </Link>
+        )}
         {user && (
           <button className="auth-link-button" onClick={() => void handleSignOut()}>
             Sign out
@@ -66,6 +71,8 @@ export function AppRouter({ children }: { children: ReactNode }) {
     return <AuthPage />;
   }
 
+  if (pathname === "/role-request") return children;
+
   if (
     !canManageLandlordData(profile.role, profile.landlord_status) &&
     profile.role === "landlord"
@@ -93,7 +100,17 @@ export function AppRouter({ children }: { children: ReactNode }) {
     );
   }
 
-  if (profile.role === "landlord" && canEnterArea(profile, "landlord")) {
+  if (profile.role === "developer" && pathname === "/developer") return children;
+
+  if (canEnterArea(profile, "landlord")) {
+    if (profile.role === "developer" && pathname === "/tenant") {
+      return (
+        <AccessMessage title="Developer area only">
+          Developers can review role requests or open their own landlord workspace.{" "}
+          <Link to="/developer">Open role approvals</Link>.
+        </AccessMessage>
+      );
+    }
     if (rental.loading)
       return (
         <AccessMessage title="Loading rental data">
@@ -128,12 +145,10 @@ export function AppRouter({ children }: { children: ReactNode }) {
   }
 
   if (profile.role === "developer" && canEnterArea(profile, "developer")) {
-    return pathname === "/developer" ? (
-      children
-    ) : (
+    return (
       <AccessMessage title="Developer area only">
-        Developer accounts can review landlord applications.{" "}
-        <Link to="/developer">Open developer approvals</Link>.
+        Developers can review role requests or open their own landlord workspace.{" "}
+        <Link to="/developer">Open role approvals</Link>.
       </AccessMessage>
     );
   }

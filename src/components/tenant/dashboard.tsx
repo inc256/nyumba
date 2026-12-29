@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth-context";
 import { money, balanceFor, paidFor } from "@/components/rental/data";
 import { useRental } from "@/components/rental/store";
@@ -76,6 +77,9 @@ export function TenantDashboard() {
         </a>
         <div>
           <span>{profile?.full_name || profile?.email}</span>
+          <Link className="auth-link-button" to="/role-request">
+            Request developer access
+          </Link>
           <button className="auth-link-button" onClick={() => void handleSignOut()}>
             Sign out
           </button>
@@ -155,7 +159,8 @@ export function TenantDashboard() {
                     <div>
                       {payment.date}
                       <small>
-                        {payment.method} · {payment.reference}
+                        {payment.method}
+                        {payment.reference ? ` · ${payment.reference}` : ""}
                       </small>
                     </div>
                     <strong>{money(payment.amount)}</strong>

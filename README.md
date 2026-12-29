@@ -45,6 +45,10 @@ Nyumba is a rental portfolio manager built with TanStack Start, React, and Supab
 3. In Supabase Auth URL Configuration, set the deployed app URL as the Site URL and add your Vercel deployment URLs to the Redirect URLs allowlist so email confirmation and password recovery links can return to the app.
 4. Deploy. The Vercel Nitro preset targets the Node.js 22 runtime.
 
+## Install Nyumba
+
+Nyumba can be installed from supported browsers using the browser's **Install app** or **Add to Home Screen** option. The service worker caches only built assets under `/assets/`; authentication, pages, and rental data require a network connection and are not cached offline.
+
 ## Accounts and access
 
 - Public signup offers tenant and landlord roles only. Supabase creates a tenant profile by default; landlord signup creates a `pending` profile. Landlord routes and database operations remain unavailable until a developer approves that account.
